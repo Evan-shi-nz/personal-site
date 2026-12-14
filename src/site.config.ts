@@ -32,7 +32,21 @@ export const site = {
   repos: {
     site: "https://github.com/Evan-shi-nz/personal-site",
     verifier: "https://github.com/Evan-shi-nz/stripe-revenue-verifier",
+    mcp: "https://github.com/Evan-shi-nz/cheapest-imagen-mcp",
   },
+  // Publicly named indie products showcased on the home page and /products
+  publicProducts: [
+    {
+      name: "Cheapest Imagen",
+      url: "https://cheapestimagen.com",
+      domain: "cheapestimagen.com",
+      badge: "Live",
+      tagline:
+        "OpenAI-compatible AI image studio & API for GPT Image 2.6 and Nano Banana 3 (native 8K, transparent PNGs, mask edits) from $0.008/img.",
+      repo: "https://github.com/Evan-shi-nz/cheapest-imagen-mcp",
+      repoLabel: "Open-source MCP",
+    },
+  ],
   // One quiet line under the contacts on the home page. Set enabled: false to hide.
   openToWork: {
     enabled: true,
@@ -48,7 +62,7 @@ export const site = {
   // the HKD rate is the Hong Kong dollar peg. Add a rate if a project earns in another currency.
   revenue: { currency: "usd", rates: { usd: 1, hkd: 7.8 } as Record<string, number> },
   // Home page sections that can be switched off
-  home: { github: false }, // turn on once the GitHub account has some activity
+  home: { github: true },
   // The Notes section (short updates, can sync from X). Off for now: hidden from the menu,
   // the home page and search engines. The X sync code stays ready; see README.
   notesEnabled: false,
