@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Social from "../components/Social.astro";
 import PostList from "../components/PostList.astro";
 import NoteCard from "../components/NoteCard.astro";
+import PublicProducts from "../components/PublicProducts.astro";
 import { site } from "../site.config";
 import { getPosts, getNotes } from "../lib/content";
 import ielts from "../data/ielts.json";
@@ -50,6 +51,9 @@ const ieltsDetails = [
       </li>
     ))}
   </ul>
+
+  <h2>Products</h2>
+  <PublicProducts />
 
   <h2>Blog</h2>
   <PostList posts={posts} />
