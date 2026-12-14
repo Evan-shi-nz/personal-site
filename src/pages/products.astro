@@ -1,6 +1,7 @@
 ---
 import { newTab } from "../lib/links";
 import Base from "../layouts/Base.astro";
+import PublicProducts from "../components/PublicProducts.astro";
 import { site } from "../site.config";
 import { RANGES } from "../lib/revenue-client";
 
@@ -12,8 +13,10 @@ const { currency, rates } = site.revenue;
   <h1>Indie products</h1>
   <p class="muted">
     I build and run small AI products on my own, end to end: product, AI pipelines, payments and
-    deployment. I don't name them here, but the revenue below is real and each product is verified on <a href="https://trustmrr.com" {...newTab}>TrustMRR</a>.
+    deployment. Below is my public AI image platform, followed by verified Stripe revenue across my indie projects on <a href="https://trustmrr.com" {...newTab}>TrustMRR</a>.
   </p>
+
+  <PublicProducts />
 
   <section class="rev-card" id="rev" data-currency={currency} data-rates={JSON.stringify(rates)} aria-live="polite">
     <div class="rev-top">
