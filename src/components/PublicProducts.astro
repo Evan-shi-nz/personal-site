@@ -1,0 +1,138 @@
+---
+import { site } from "../site.config";
+
+const products = site.publicProducts ?? [];
+---
+{products.length > 0 && (
+  <div class="pub-grid">
+    {products.map((p) => (
+      <article class="pub-card">
+        <div class="pub-top">
+          <a class="pub-title-link" href={p.url} target="_blank" rel="me noopener noreferrer">
+            <span class="pub-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+                <rect x="2" y="2" width="20" height="20" rx="5" fill="currentColor" />
+                <path
+                  d="M15.2 9.4A4.2 4.2 0 1 0 15.2 14.6"
+                  stroke="var(--bg)"
+                  stroke-width="2.3"
+                  stroke-linecap="round"
+                />
+                <circle cx="15.8" cy="12" r="1.4" fill="var(--bg)" />
+              </svg>
+            </span>
+            <span class="pub-name">{p.name}</span>
+          </a>
+          {p.badge && (
+            <span class="pub-badge">
+              <span class="pub-dot" aria-hidden="true"></span>
+              {p.badge}
+            </span>
+          )}
+        </div>
+        <p class="pub-desc muted">{p.tagline}</p>
+        <div class="pub-links small">
+          <a href={p.url} target="_blank" rel="me noopener noreferrer">
+            {p.domain} ↗
+          </a>
+          {p.repo && (
+            <>
+              <span class="muted" aria-hidden="true">·</span>
+              <a href={p.repo} target="_blank" rel="noopener noreferrer" class="muted">
+                {p.repoLabel ?? "GitHub"} ↗
+              </a>
+            </>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+)}
+
+<style>
+  .pub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 12px 0 16px;
+  }
+  .pub-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    background: var(--bg);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .pub-card:hover {
+    border-color: var(--fg);
+  }
+  .pub-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pub-title-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    color: var(--fg);
+    font-weight: 650;
+    font-size: 1.02rem;
+  }
+  .pub-title-link:hover .pub-name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .pub-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--soft);
+    color: var(--fg);
+    flex: none;
+  }
+  .pub-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--good);
+    background: color-mix(in srgb, var(--good) 12%, transparent);
+    padding: 2px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pub-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--good);
+  }
+  .pub-desc {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .pub-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .pub-links a {
+    text-decoration: none;
+  }
+  .pub-links a:hover {
+    text-decoration: underline;
+  }
+</style>
